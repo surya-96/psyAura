@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        button { padding: 10px 15px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Dashboard API Test</h1>
+    
+    <div class="test-section">
+        <h3>1. Test Mood History API</h3>
+        <button onclick="testMoodHistory()">Test Mood History</button>
+        <div id="moodResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>2. Test Recommendations API</h3>
+        <button onclick="testRecommendations()">Test Recommendations</button>
+        <div id="recResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>3. Test Chat API</h3>
+        <button onclick="testChat()">Test Chat</button>
+        <div id="chatResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>4. Test All APIs</h3>
+        <button onclick="testAll()">Test All APIs</button>
+        <div id="allResult"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:4000';
+        
+        async function testMoodHistory() {
+            const resultDiv = document.getElementById('moodResult');
+            resultDiv.innerHTML = '⏳ Testing...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/mood_history/user123`);
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <h4>✅ Mood History API Working!</h4>
+                        <p><strong>Timeline entries:</strong> ${data.mood_history.timeline.length}</p>
+                        <p><strong>Latest date:</strong> ${data.mood_history.timeline[0]?.date}</p>
+                        <p><strong>Distribution:</strong></p>
+                        <pre>${JSON.stringify(data.mood_history.distribution, null, 2)}</pre>
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <h4>❌ Error</h4>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        async function testRecommendations() {
+            const resultDiv = document.getElementById('recResult');
+            resultDiv.innerHTML = '⏳ Testing...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/recommend/user123`);
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <h4>✅ Recommendations API Working!</h4>
+                        <p><strong>Recent mood:</strong> ${data.recentMood}</p>
+                        <p><strong>Tips count:</strong> ${data.tipCount}</p>
+                        <p><strong>Context aware:</strong> ${data.contextAware}</p>
+                        <p><strong>Recommendations:</strong></p>
+                        <ul>${data.recommendations.map(rec => `<li>${rec}</li>`).join('')}</ul>
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <h4>❌ Error</h4>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        async function testChat() {
+            const resultDiv = document.getElementById('chatResult');
+            resultDiv.innerHTML = '⏳ Testing...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: 'user123',
+                        message: 'Testing dashboard update from browser!',
+                        persona: 'friendly'
+                    })
+                });
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <h4>✅ Chat API Working!</h4>
+                        <p><strong>Emotion detected:</strong> ${data.emotion}</p>
+                        <p><strong>Response:</strong> ${data.response}</p>
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <h4>❌ Error</h4>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        async function testAll() {
+            const resultDiv = document.getElementById('allResult');
+            resultDiv.innerHTML = '⏳ Testing all APIs...';
+            
+            try {
+                // Test mood history
+                const moodResponse = await fetch(`${API_BASE}/mood_history/user123`);
+                const moodData = await moodResponse.json();
+                
+                // Test recommendations
+                const recResponse = await fetch(`${API_BASE}/recommend/user123`);
+                const recData = await recResponse.json();
+                
+                // Test chat
+                const chatResponse = await fetch(`${API_BASE}/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: 'user123',
+                        message: 'Final test - I feel amazing!',
+                        persona: 'friendly'
+                    })
+                });
+                const chatData = await chatResponse.json();
+                
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <h4>🎉 All APIs Working Perfectly!</h4>
+                        <p><strong>Mood History:</strong> ${moodData.mood_history.timeline.length} entries from ${moodData.mood_history.timeline[0]?.date}</p>
+                        <p><strong>Current Mood:</strong> ${recData.recentMood}</p>
+                        <p><strong>Latest Chat Emotion:</strong> ${chatData.emotion}</p>
+                        <p><strong>Dashboard should show current data from 2025-10-19!</strong></p>
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <h4>❌ Error</h4>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

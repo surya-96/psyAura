@@ -1,0 +1,19 @@
+{
+  "name": "psyaura",
+  "version": "1.0.0",
+  "description": "PSYAURA - An AI-powered companion designed to provide emotional support for teenagers facing stress and depression. The system combines fine-tuned emotion detection with empathetic AI responses.",
+  "main": "simple-backend.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

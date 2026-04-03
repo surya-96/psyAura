@@ -1,0 +1,33 @@
+[
+  {
+    "id": "user123",
+    "email": "demo@psyaura.com",
+    "name": "Demo User",
+    "password": "password"
+  },
+  {
+    "id": "user1761121611822",
+    "email": "rememberme@example.com",
+    "name": "Remember Me",
+    "password": "secret123",
+    "age": null,
+    "gender": null,
+    "stress_tags": [],
+    "preferences": {}
+  },
+  {
+    "id": "user1761122233526",
+    "email": "2224051@saec.ac.in",
+    "name": "project",
+    "password": "project2025",
+    "age": "20",
+    "gender": "female",
+    "stress_tags": [
+      "Family issues",
+      "Financial stress",
+      "Relationship problems",
+      "Social anxiety"
+    ],
+    "preferences": {}
+  }
+]
